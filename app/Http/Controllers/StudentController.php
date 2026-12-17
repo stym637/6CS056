@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
-
+use Illuminate\Http\Request;
 use App\Http\Requests\StoreStudentRequest;
 use App\Http\Requests\UpdateStudentRequest;
 use App\Models\Student;
@@ -10,10 +10,40 @@ class StudentController extends Controller
 {
     public function index()
     {
-        return view('student.list', [
-            'students' => Student::all(),
-        ]);
+    return view('student.list');
     }
+    public function data(Request $request)
+{
+    $search = $request->input('search', '');
+    $page = max(1, (int) $request->input('page', 1));
+
+    $perPage = 5;
+
+    $query = Student::query()
+        ->where(function ($query) use ($search) {
+            $query->where('name', 'LIKE', '%' . $search . '%')
+                  ->orWhere('email', 'LIKE', '%' . $search . '%')
+                  ->orWhere('phone', 'LIKE', '%' . $search . '%');
+        });
+
+    $total = $query->count();
+
+    $lastPage = max(1, (int) ceil($total / $perPage));
+
+    $page = min($page, $lastPage);
+
+    $students = $query
+        ->orderBy('id', 'desc')
+        ->skip(($page - 1) * $perPage)
+        ->take($perPage)
+        ->get();
+
+    return response()->json([
+        'students' => $students,
+        'current_page' => $page,
+        'last_page' => $lastPage,
+    ]);
+}
 
     public function create()
     {

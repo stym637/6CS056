@@ -35,6 +35,16 @@ Route::post('/logout', [AuthController::class, 'logout'])
 // Existing resource routes
 // Protected resource routes
 Route::middleware('auth')->group(function () {
+
+    // Workshop 5: Course Search
+    Route::get('/courses/search', [CourseController::class, 'search'])
+        ->name('courses.search');
+
+    // Workshop 5: Student Data and Pagination
+    Route::get('/students/data', [StudentController::class, 'data'])
+        ->name('students.data');
+
+    // Existing resource routes
     Route::resource('students', StudentController::class);
     Route::resource('courses', CourseController::class);
 });

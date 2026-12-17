@@ -1,49 +1,86 @@
+@extends('layouts.app')
 
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Register</title>
-</head>
-<body>
-    <h1>Create Account</h1>
+@section('title', 'Register | TrainingHub')
 
-    <form method="POST" action="{{ route('register.store') }}">
-        @csrf
+@section('content')
+<div class="auth-header">
+    <h1>Create Your Account</h1>
+    <p>Register to access the TrainingHub management system.</p>
+</div>
 
-        <div>
-            <label>Name:</label>
-            <input type="text" name="name" value="{{ old('name') }}" required>
-            @error('name')
-                <p>{{ $message }}</p>
-            @enderror
-        </div>
+@if($errors->any())
+    <div class="alert alert-danger">
+        @foreach($errors->all() as $error)
+            <p>{{ $error }}</p>
+        @endforeach
+    </div>
+@endif
 
-        <div>
-            <label>Email:</label>
-            <input type="email" name="email" value="{{ old('email') }}" required>
-            @error('email')
-                <p>{{ $message }}</p>
-            @enderror
-        </div>
+<form method="POST" action="{{ route('register.store') }}">
+    @csrf
 
-        <div>
-            <label>Password:</label>
-            <input type="password" name="password" required>
-            @error('password')
-                <p>{{ $message }}</p>
-            @enderror
-        </div>
+    <div class="form-group">
+        <label for="name">Full Name</label>
+        <input
+            type="text"
+            id="name"
+            name="name"
+            value="{{ old('name') }}"
+            placeholder="Enter your full name"
+            required
+        >
+        @error('name')
+            <small class="field-error">{{ $message }}</small>
+        @enderror
+    </div>
 
-        <div>
-            <label>Confirm Password:</label>
-            <input type="password" name="password_confirmation" required>
-        </div>
+    <div class="form-group">
+        <label for="email">Email Address</label>
+        <input
+            type="email"
+            id="email"
+            name="email"
+            value="{{ old('email') }}"
+            placeholder="Enter your email address"
+            required
+        >
+        @error('email')
+            <small class="field-error">{{ $message }}</small>
+        @enderror
+    </div>
 
-        <button type="submit">Register</button>
-    </form>
+    <div class="form-group">
+        <label for="password">Password</label>
+        <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Create a password"
+            required
+        >
+        @error('password')
+            <small class="field-error">{{ $message }}</small>
+        @enderror
+    </div>
 
-    <p>Already have an account?
-        <a href="{{ route('login') }}">Login</a>
-    </p>
-</body>
-</html>
+    <div class="form-group">
+        <label for="password_confirmation">Confirm Password</label>
+        <input
+            type="password"
+            id="password_confirmation"
+            name="password_confirmation"
+            placeholder="Confirm your password"
+            required
+        >
+    </div>
+
+    <button type="submit" class="btn btn-block">
+        Create Account
+    </button>
+</form>
+
+<div class="auth-footer">
+    Already have an account?
+    <a href="{{ route('login') }}">Sign in</a>
+</div>
+@endsection

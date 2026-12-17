@@ -1,46 +1,101 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>@yield('title', 'Training Institute')</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
+    <title>@yield('title', 'Training Institute Management')</title>
+
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 </head>
 
 <body>
-    <nav>
-        @auth
-            <a href="{{ route('students.index') }}">
-                Students
-            </a>
 
-            |
+@auth
+<div class="dashboard">
 
-            <a href="{{ route('courses.index') }}">
-                Courses
-            </a>
+    <aside class="sidebar">
 
-            |
+        <div class="brand">
+            Training<span>Hub.</span>
+        </div>
 
-            <form method="POST" action="{{ route('logout') }}" style="display: inline;">
-                @csrf
-                <button type="submit">Logout</button>
-            </form>
-        @endauth
+        <div class="sidebar-label">MAIN MENU</div>
 
-        @guest
-            <a href="{{ route('login') }}">Login</a>
+        <a href="{{ route('students.index') }}"
+           class="{{ request()->routeIs('students.*') ? 'active' : '' }}">
+            Students
+        </a>
 
-            |
+        <a href="{{ route('courses.index') }}"
+           class="{{ request()->routeIs('courses.*') ? 'active' : '' }}">
+            Courses
+        </a>
 
-            <a href="{{ route('register') }}">Register</a>
-        @endguest
-    </nav>
+        @if(auth()->user()->role === 'admin')
+            <div class="sidebar-label">ADMINISTRATION</div>
+            <a href="{{ route('students.index') }}">Student Management</a>
+            <a href="{{ route('courses.index') }}">Course Management</a>
+        @endif
 
-    <hr>
+        <div class="sidebar-label">ACCOUNT</div>
 
-    @if(session('success'))
-        <p>{{ session('success') }}</p>
-    @endif
+        <form method="POST" action="{{ route('logout') }}">
+            @csrf
+            <button type="submit" class="btn btn-danger"
+                    style="width:100%; margin-top:10px;">
+                Logout
+            </button>
+        </form>
 
-    @yield('content')
+    </aside>
+
+    <div class="main-area">
+
+        <header class="topbar">
+            <div class="topbar-title">
+                @yield('heading', 'Dashboard')
+            </div>
+
+            <div class="user-info">
+                {{ auth()->user()->name }}
+                ({{ ucfirst(auth()->user()->role) }})
+            </div>
+        </header>
+
+        <main class="content">
+
+            @if(session('success'))
+                <div class="alert alert-success">
+                    {{ session('success') }}
+                </div>
+            @endif
+
+            @if(session('error'))
+                <div class="alert alert-danger">
+                    {{ session('error') }}
+                </div>
+            @endif
+
+            @yield('content')
+
+        </main>
+
+    </div>
+
+</div>
+
+@else
+
+    <main class="auth-container">
+        <div class="auth-card">
+            @yield('content')
+        </div>
+    </main>
+
+@endauth
+
 </body>
 </html>

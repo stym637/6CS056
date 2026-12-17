@@ -1,17 +1,26 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Create Student</title>
-</head>
-<body>
 
-    <h1>Create Student</h1>
+@extends('layouts.app')
 
-    {{-- Display validation errors --}}
+@section('title', 'Add Student')
+@section('heading', 'Add New Student')
+
+@section('content')
+<div class="page-heading">
+    <div>
+        <h1>Add Student</h1>
+        <p>Enter the student's information below.</p>
+    </div>
+    <a href="{{ route('students.index') }}" class="btn btn-secondary">
+        Back to Students
+    </a>
+</div>
+
+<div class="panel">
+    <h3>Student Information</h3>
+
     @if($errors->any())
-        <div>
-            <h3>Please fix the following errors:</h3>
-
+        <div class="alert alert-danger">
+            <strong>Please correct the following errors:</strong>
             <ul>
                 @foreach($errors->all() as $error)
                     <li>{{ $error }}</li>
@@ -20,75 +29,49 @@
         </div>
     @endif
 
-    <form action="/students" method="POST">
+    <form action="{{ route('students.store') }}" method="POST">
         @csrf
 
-        <div>
-            <label for="name">Name</label>
-            <input
-                type="text"
-                id="name"
-                name="name"
-                value="{{ old('name') }}"
-            >
+        <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name"
+                   value="{{ old('name') }}" placeholder="Enter full name">
+            @error('name') <small class="field-error">{{ $message }}</small> @enderror
         </div>
 
-        <br>
-
-        <div>
-            <label for="email">Email</label>
-            <input
-                type="email"
-                id="email"
-                name="email"
-                value="{{ old('email') }}"
-            >
+        <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email"
+                   value="{{ old('email') }}" placeholder="Enter email address">
+            @error('email') <small class="field-error">{{ $message }}</small> @enderror
         </div>
 
-        <br>
-
-        <div>
-            <label for="phone">Phone</label>
-            <input
-                type="text"
-                id="phone"
-                name="phone"
-                value="{{ old('phone') }}"
-            >
+        <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="text" id="phone" name="phone"
+                   value="{{ old('phone') }}" placeholder="Enter phone number">
+            @error('phone') <small class="field-error">{{ $message }}</small> @enderror
         </div>
 
-        <br>
-
-        <div>
+        <div class="form-group">
             <label for="address">Address</label>
-            <textarea
-                id="address"
-                name="address"
-            >{{ old('address') }}</textarea>
+            <textarea id="address" name="address"
+                      placeholder="Enter address">{{ old('address') }}</textarea>
+            @error('address') <small class="field-error">{{ $message }}</small> @enderror
         </div>
 
-        <br>
-
-        <div>
+        <div class="form-group">
             <label for="date_of_birth">Date of Birth</label>
-            <input
-                type="date"
-                id="date_of_birth"
-                name="date_of_birth"
-                value="{{ old('date_of_birth') }}"
-            >
+            <input type="date" id="date_of_birth" name="date_of_birth"
+                   value="{{ old('date_of_birth') }}">
+            @error('date_of_birth') <small class="field-error">{{ $message }}</small> @enderror
         </div>
 
-        <br>
-
-        <button type="submit">
-            Create Student
-        </button>
+        <div class="form-actions">
+            <button type="submit" class="btn">Save Student</button>
+            <a href="{{ route('students.index') }}" class="btn btn-secondary">Cancel</a>
+        </div>
     </form>
+</div>
+@endsection
 
-    <br>
-
-    <a href="/students">Back to Students</a>
-
-</body>
-</html>
