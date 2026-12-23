@@ -5,66 +5,66 @@
 @section('heading', 'Student Management')
 
 @section('content')
-<div class="page-heading">
+<div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
     <div>
-        <h1>Students</h1>
-        <p>Search, view and manage registered students.</p>
+        <h1 class="text-2xl font-bold">Students</h1>
+        <p class="mt-1 text-gray-600">Search, view and manage registered students.</p>
     </div>
 
-    <a href="{{ route('students.create') }}" class="btn">
+    <a href="{{ route('students.create') }}" class="rounded-md bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700">
         + Add New Student
     </a>
 </div>
 
-<div class="panel">
-    <div class="page-heading">
+<div class="rounded-lg border border-gray-200 bg-white p-4 shadow-sm sm:p-6">
+    <div class="mb-5">
         <div>
-            <h3>Student Directory</h3>
-            <p>Search student records and navigate through pages.</p>
+            <h3 class="text-lg font-semibold">Student Directory</h3>
+            <p class="text-gray-600">Search student records and navigate through pages.</p>
         </div>
     </div>
 
-    <div class="form-group search-box">
+    <div class="mb-5">
         <input
             type="search"
             id="studentSearch"
             placeholder="Search by name, email or phone..."
-            autocomplete="off"
+            class="w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-200" autocomplete="off"
         >
     </div>
 
-    <div id="studentError" class="alert alert-danger" hidden></div>
+    <div id="studentError" class="mb-5 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-red-700" hidden></div>
 
-    <div class="table-wrapper">
-        <table>
+    <div class="overflow-x-auto">
+        <table class="w-full min-w-[650px] text-left text-sm">
             <thead>
                 <tr>
-                    <th>ID</th>
-                    <th>Student Name</th>
-                    <th>Email Address</th>
-                    <th>Phone Number</th>
-                    <th>Actions</th>
+                    <th class="bg-gray-100 px-4 py-3 font-semibold text-gray-600">ID</th>
+                    <th class="bg-gray-100 px-4 py-3 font-semibold text-gray-600">Student Name</th>
+                    <th class="bg-gray-100 px-4 py-3 font-semibold text-gray-600">Email Address</th>
+                    <th class="bg-gray-100 px-4 py-3 font-semibold text-gray-600">Phone Number</th>
+                    <th class="bg-gray-100 px-4 py-3 font-semibold text-gray-600">Actions</th>
                 </tr>
             </thead>
 
             <tbody id="studentTableBody">
-                <tr>
+                <tr class="border-b border-gray-100 hover:bg-gray-50">
                     <td colspan="5">Loading students...</td>
                 </tr>
             </tbody>
         </table>
     </div>
 
-    <div class="pagination">
+    <div class="mt-5 flex items-center justify-between gap-4">
         <button type="button" id="previousPage"
-                class="btn btn-secondary" disabled>
+                class="rounded-md bg-gray-200 px-3 py-2 text-sm font-medium hover:bg-gray-300 disabled:cursor-not-allowed disabled:opacity-50" disabled>
             Previous
         </button>
 
-        <span id="pageLabel" class="page-label">Page 1 of 1</span>
+        <span id="pageLabel" class="text-sm font-medium text-gray-600">Page 1 of 1</span>
 
         <button type="button" id="nextPage"
-                class="btn btn-secondary" disabled>
+                class="rounded-md bg-gray-200 px-3 py-2 text-sm font-medium hover:bg-gray-300 disabled:cursor-not-allowed disabled:opacity-50" disabled>
             Next
         </button>
     </div>
@@ -115,10 +115,10 @@ document.addEventListener('DOMContentLoaded', function () {
                 <td>${escapeHtml(student.phone)}</td>
                 <td>
                     <a href="/students/${encodeURIComponent(student.id)}"
-                       class="btn btn-secondary">View</a>
+                       class="whitespace-nowrap rounded-md bg-gray-200 px-3 py-1.5 text-sm font-medium hover:bg-gray-300">View</a>
 
                     <a href="/students/${encodeURIComponent(student.id)}/edit"
-                       class="btn">Edit</a>
+                       class="whitespace-nowrap rounded-md bg-blue-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-blue-700">Edit</a>
 
                     <form action="/students/${encodeURIComponent(student.id)}"
                           method="POST"
@@ -127,7 +127,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         <input type="hidden" name="_token"
                                value="${escapeHtml(csrfToken)}">
                         <input type="hidden" name="_method" value="DELETE">
-                        <button type="submit" class="btn btn-danger">
+                        <button type="submit" class="whitespace-nowrap rounded-md bg-red-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-red-700">
                             Delete
                         </button>
                     </form>

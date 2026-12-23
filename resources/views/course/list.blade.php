@@ -5,52 +5,52 @@
 @section('heading', 'Course Management')
 
 @section('content')
-<div class="page-heading">
+<div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
     <div>
-        <h1>Courses</h1>
-        <p>Search and manage your courses.</p>
+        <h1 class="text-2xl font-bold">Courses</h1>
+        <p class="mt-1 text-gray-600">Search and manage your courses.</p>
     </div>
 
-    <a href="{{ route('courses.create') }}" class="btn">
+    <a href="{{ route('courses.create') }}" class="rounded-md bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700">
         + Add New Course
     </a>
 </div>
 
-<div class="panel">
-    <div class="page-heading">
+<div class="rounded-lg border border-gray-200 bg-white p-4 shadow-sm sm:p-6">
+    <div class="mb-5">
         <div>
-            <h3>Course Directory</h3>
-            <p>Search courses by their name.</p>
+            <h3 class="text-lg font-semibold">Course Directory</h3>
+            <p class="text-gray-600">Search courses by their name.</p>
         </div>
     </div>
 
-    <div class="form-group search-box">
+    <div class="mb-5">
         <input
             type="search"
             id="courseSearch"
             placeholder="Search courses..."
-            autocomplete="off"
+            class="w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-200" autocomplete="off"
         >
     </div>
 
-    <div id="courseError" class="alert alert-danger" hidden></div>
+    <div id="courseError" class="mb-5 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-red-700" hidden></div>
 
-    <div class="table-wrapper">
-        <table>
+    <div class="overflow-x-auto">
+        <table class="w-full min-w-[750px] text-left text-sm">
             <thead>
                 <tr>
-                    <th>ID</th>
-                    <th>Course Name</th>
-                    <th>Duration</th>
-                    <th>Fee</th>
-                    <th>Difficulty</th>
-                    <th>Active</th>
-                    <th>Actions</th>
+                    <th class="bg-gray-100 px-4 py-3 font-semibold text-gray-600">ID</th>
+                    <th class="bg-gray-100 px-4 py-3 font-semibold text-gray-600">Course Name</th>
+                    <th class="bg-gray-100 px-4 py-3 font-semibold text-gray-600">Duration</th>
+                    <th class="bg-gray-100 px-4 py-3 font-semibold text-gray-600">Fee</th>
+                    <th class="bg-gray-100 px-4 py-3 font-semibold text-gray-600">Difficulty</th>
+                    <th class="bg-gray-100 px-4 py-3 font-semibold text-gray-600">Active</th>
+                    <th class="bg-gray-100 px-4 py-3 font-semibold text-gray-600">Actions</th>
                 </tr>
             </thead>
             <tbody id="courseTableBody">
                 @forelse($courses as $course)
-                    <tr>
+                    <tr class="border-b border-gray-100 hover:bg-gray-50">
                         <td>{{ $course->id }}</td>
                         <td>{{ $course->name }}</td>
                         <td>{{ $course->duration }}</td>
@@ -59,10 +59,10 @@
                         <td>{{ $course->is_active ? 'Yes' : 'No' }}</td>
                         <td>
                             <a href="{{ route('courses.show', $course) }}"
-                               class="btn btn-secondary">View</a>
+                               class="whitespace-nowrap rounded-md bg-gray-200 px-3 py-1.5 text-sm font-medium hover:bg-gray-300">View</a>
 
                             <a href="{{ route('courses.edit', $course) }}"
-                               class="btn">Edit</a>
+                               class="whitespace-nowrap rounded-md bg-blue-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-blue-700">Edit</a>
 
                             <form action="{{ route('courses.destroy', $course) }}"
                                   method="POST"
@@ -70,7 +70,7 @@
                                   onsubmit="return confirm('Delete this course?')">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit" class="btn btn-danger">
+                                <button type="submit" class="whitespace-nowrap rounded-md bg-red-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-red-700">
                                     Delete
                                 </button>
                             </form>
@@ -124,10 +124,10 @@ document.addEventListener('DOMContentLoaded', function () {
                 <td>${course.is_active ? 'Yes' : 'No'}</td>
                 <td>
                     <a href="/courses/${encodeURIComponent(course.id)}"
-                       class="btn btn-secondary">View</a>
+                       class="whitespace-nowrap rounded-md bg-gray-200 px-3 py-1.5 text-sm font-medium hover:bg-gray-300">View</a>
 
                     <a href="/courses/${encodeURIComponent(course.id)}/edit"
-                       class="btn">Edit</a>
+                       class="whitespace-nowrap rounded-md bg-blue-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-blue-700">Edit</a>
 
                     <form action="/courses/${encodeURIComponent(course.id)}"
                           method="POST"
@@ -136,7 +136,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         <input type="hidden" name="_token"
                                value="${escapeHtml(document.querySelector('meta[name=csrf-token]').content)}">
                         <input type="hidden" name="_method" value="DELETE">
-                        <button type="submit" class="btn btn-danger">
+                        <button type="submit" class="whitespace-nowrap rounded-md bg-red-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-red-700">
                             Delete
                         </button>
                     </form>

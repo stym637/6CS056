@@ -5,52 +5,46 @@
 @section('heading', 'Student Details')
 
 @section('content')
-<div class="page-heading">
+<div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
     <div>
-        <h1>Student Profile</h1>
-        <p>View the student's registered information.</p>
+        <h1 class="text-2xl font-bold">Student Profile</h1>
+        <p class="mt-1 text-gray-600">View the student's registered information.</p>
     </div>
-    <a href="{{ route('students.index') }}" class="btn btn-secondary">
+    <a href="{{ route('students.index') }}" class="rounded-md bg-gray-200 px-4 py-2 font-medium text-gray-800 hover:bg-gray-300">
         Back to Students
     </a>
 </div>
 
-<div class="details-panel">
-    <h3>Personal Information</h3>
+<div class="rounded-lg border border-gray-200 bg-white p-5 shadow-sm sm:p-8">
+    <h3 class="mb-6 text-lg font-semibold">Personal Information</h3>
 
-    <div class="detail-row">
-        <div class="detail-label">Student ID</div>
-        <div class="detail-value">{{ $student->id }}</div>
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+    <div><div class="text-sm text-gray-500">Student ID</div><div class="font-medium">{{ $student->id }}</div>
     </div>
 
     <div class="detail-row">
-        <div class="detail-label">Full Name</div>
-        <div class="detail-value">{{ $student->name }}</div>
+        <div class="text-sm text-gray-500">Full Name</div><div class="font-medium">{{ $student->name }}</div>
     </div>
 
     <div class="detail-row">
-        <div class="detail-label">Email Address</div>
-        <div class="detail-value">{{ $student->email }}</div>
+        <div class="text-sm text-gray-500">Email Address</div><div class="font-medium">{{ $student->email }}</div>
     </div>
 
     <div class="detail-row">
-        <div class="detail-label">Phone Number</div>
-        <div class="detail-value">{{ $student->phone }}</div>
+        <div class="text-sm text-gray-500">Phone Number</div><div class="font-medium">{{ $student->phone }}</div>
     </div>
 
     <div class="detail-row">
-        <div class="detail-label">Address</div>
-        <div class="detail-value">{{ $student->address ?? 'Not provided' }}</div>
+        <div class="text-sm text-gray-500">Address</div><div class="font-medium">{{ $student->address ?? 'Not provided' }}</div>
     </div>
 
     <div class="detail-row">
-        <div class="detail-label">Date of Birth</div>
-        <div class="detail-value">{{ $student->date_of_birth ?? 'Not provided' }}</div>
+        <div class="text-sm text-gray-500">Date of Birth</div><div class="font-medium">{{ $student->date_of_birth ?? 'Not provided' }}</div>
     </div>
 
-    <div class="form-actions">
-        <a href="{{ route('students.edit', $student) }}" class="btn">Edit Student</a>
-        <a href="{{ route('students.index') }}" class="btn btn-secondary">Back to List</a>
+    </div><div class="mt-6 flex flex-col gap-3 sm:flex-row">
+        <a href="{{ route('students.edit', $student) }}" class="rounded-md bg-blue-600 px-4 py-2 text-center font-medium text-white hover:bg-blue-700">Edit Student</a>
+        <a href="{{ route('students.index') }}" class="rounded-md bg-gray-200 px-4 py-2 text-center font-medium text-gray-800 hover:bg-gray-300">Back to List</a>
     </div>
 </div>
 @endsection
